@@ -3,7 +3,7 @@ test "chunk splits into fixed-size pieces" {
   assert_eq(chunk([1, 2, 3, 4, 5], 2), [[1, 2], [3, 4], [5]])
   assert_eq(chunk([1, 2, 3], 1), [[1], [2], [3]])
   assert_eq(chunk([1, 2, 3], 10), [[1, 2, 3]])
-  assert_eq(chunk([] : Array[Int32], 2), ([] : Array[Array[Int32]]))
+  assert_eq(chunk(([] : Array[Int32]), 2), ([] : Array[Array[Int32]]))
   // Non-positive size is clamped to 1 rather than looping forever.
   assert_eq(chunk([1, 2], 0), [[1], [2]])
 }
@@ -27,7 +27,7 @@ test "uniq keeps first occurrences only" {
 ///|
 test "flatten unwraps one level of nesting" {
   assert_eq(flatten([[1, 2], [3], []]), [1, 2, 3])
-  assert_eq(flatten([[] : Array[Int32], [1]]), [1])
+  assert_eq(flatten([([] : Array[Int32]), [1]]), [1])
   assert_eq(flatten(([] : Array[Array[Int32]])), ([] : Array[Int32]))
 }
 

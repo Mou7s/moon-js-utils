@@ -68,6 +68,53 @@ pub fn range_from(start : Int32, end : Int32) -> Array[Int32] {
   out
 }
 
+///|
+/// Remove duplicate values, keeping the first occurrence of each
+/// (lodash `_.uniq`). Comparison uses the `Eq` trait, so this works for
+/// any element type with structural equality.
+pub fn uniq[A : Eq](arr : Array[A]) -> Array[A] {
+  let out : Array[A] = []
+  for x in arr {
+    let mut seen = false
+    for y in out {
+      if Eq::equal(x, y) {
+        seen = true
+      }
+    }
+    if !seen {
+      out.push(x)
+    }
+  }
+  out
+}
+
+///|
+/// Flatten one level of nesting (lodash `_.flatten`):
+/// `[[1, 2], [3]]` => `[1, 2, 3]`.
+pub fn flatten[A](arr : Array[Array[A]]) -> Array[A] {
+  let out : Array[A] = []
+  for inner in arr {
+    for x in inner {
+      out.push(x)
+    }
+  }
+  out
+}
+
+///|
+/// Count how many elements satisfy `pred` — returns both the matching
+/// count and the total length as `(matched, total)` so callers can
+/// compute ratios without re-walking the array.
+pub fn count_if[A](arr : Array[A], pred : (A) -> Bool) -> (Int32, Int32) {
+  let mut matched = 0
+  for x in arr {
+    if pred(x) {
+      matched = matched + 1
+    }
+  }
+  (matched, arr.length())
+}
+
 // ---------------------------------------------------------------------------
 // Object / Map helpers (the JS object-shaped subset)
 // ---------------------------------------------------------------------------
@@ -101,6 +148,21 @@ pub fn pick[K, V](obj : Map[K, V], keep_keys : Array[K]) -> Map[K, V] {
   for kk in keep_keys {
     match obj.get(kk) {
       Some(v) => out[kk] = v
+      None => ()
+    }
+  }
+  out
+}
+
+///|
+/// Pluck one key's value out of every row (lodash `_.map(rows, key)`),
+/// skipping rows that do not contain the key.
+/// `pluck([{name: "a"}, {name: "b"}], "name")` => `["a", "b"]`.
+pub fn pluck[V](rows : Array[Map[String, V]], key : String) -> Array[V] {
+  let out : Array[V] = []
+  for row in rows {
+    match row.get(key) {
+      Some(v) => out.push(v)
       None => ()
     }
   }

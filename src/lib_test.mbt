@@ -104,3 +104,39 @@ test "throttler allows at most one fire per window" {
   assert_false(t.throttle_try_fire(150))
   assert_true(t.throttle_try_fire(250))
 }
+
+///|
+test "uniq keeps first occurrences only" {
+  assert_eq(uniq([1, 2, 2, 3, 1, 4]), [1, 2, 3, 4])
+  assert_eq(uniq(["a", "b", "a"]), ["a", "b"])
+  assert_eq(uniq(([] : Array[Int32])), ([] : Array[Int32]))
+}
+
+///|
+test "flatten unwraps one level of nesting" {
+  assert_eq(flatten([[1, 2], [3], []]), [1, 2, 3])
+  assert_eq(flatten([[] : Array[Int32], [1]]), [1])
+  assert_eq(flatten(([] : Array[Array[Int32]])), ([] : Array[Int32]))
+}
+
+///|
+test "count_if reports matched and total" {
+  assert_eq(count_if([1, 2, 3, 4], x => x % 2 == 0), (2, 4))
+  assert_eq(count_if(([] : Array[Int32]), x => x > 0), (0, 0))
+}
+
+///|
+test "pluck extracts one key from every row" {
+  let rows : Array[Map[String, String]] = [
+    { "name": "alice", "age": "30" },
+    { "name": "bob" },
+    { "name": "carol", "age": "25" },
+  ]
+  assert_eq(pluck(rows, "name"), ["alice", "bob", "carol"])
+  // Rows missing the key are skipped.
+  assert_eq(pluck(rows, "age"), ["30", "25"])
+  assert_eq(
+    pluck(([] : Array[Map[String, String]]), "name"),
+    ([] : Array[String]),
+  )
+}

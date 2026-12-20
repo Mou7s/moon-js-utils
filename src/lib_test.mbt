@@ -126,6 +126,17 @@ test "count_if reports matched and total" {
 }
 
 ///|
+test "clamp and sum handle bounds and empty inputs" {
+  assert_eq(clamp(5, 0, 10), 5)
+  assert_eq(clamp(-1, 0, 10), 0)
+  assert_eq(clamp(11, 0, 10), 10)
+  // Swapped bounds are normalised instead of panicking.
+  assert_eq(clamp(5, 10, 0), 5)
+  assert_eq(sum([1, 2, 3]), 6)
+  assert_eq(sum(([] : Array[Int32])), 0)
+}
+
+///|
 test "pluck extracts one key from every row" {
   let rows : Array[Map[String, String]] = [
     { "name": "alice", "age": "30" },

@@ -110,3 +110,34 @@ pub fn count_if[A](arr : Array[A], pred : (A) -> Bool) -> (Int32, Int32) {
   }
   (matched, arr.length())
 }
+
+// ---------------------------------------------------------------------------
+// Numeric helpers
+// ---------------------------------------------------------------------------
+
+///|
+/// Clamp `value` into the inclusive range `[lower, upper]` (lodash
+/// `_.clamp`). If `lower > upper`, the bounds are swapped so the result
+/// is still well-defined instead of panicking.
+pub fn clamp(value : Int32, lower : Int32, upper : Int32) -> Int32 {
+  let lo = if lower <= upper { lower } else { upper }
+  let hi = if lower <= upper { upper } else { lower }
+  if value < lo {
+    lo
+  } else if value > hi {
+    hi
+  } else {
+    value
+  }
+}
+
+///|
+/// Sum all elements of `arr`; the empty array sums to 0
+/// (lodash `_.sum` for the integer case).
+pub fn sum(arr : Array[Int32]) -> Int32 {
+  let mut total = 0
+  for x in arr {
+    total = total + x
+  }
+  total
+}

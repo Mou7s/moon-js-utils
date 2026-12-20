@@ -1,0 +1,9 @@
+# MoonBit build artifacts
+/target
+.mooncakes/
+
+# Editor / OS noise
+.vscode/
+.idea/
+*.swp
+.DS_Store

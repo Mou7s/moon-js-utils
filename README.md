@@ -30,8 +30,14 @@ that gap with pure, well-tested functions.
 | `chunk(arr, size)` | `_.chunk` | `size < 1` is clamped to 1 |
 | `range(length)` | `_.range(n)` | `[0 ..< n)` |
 | `range_from(start, end)` | `_.range(a, b)` | step 1, empty if `start >= end` |
+| `uniq(arr)` | `_.uniq` | keeps first occurrences, `Eq` bound |
+| `flatten(arr)` | `_.flatten` | one level of nesting |
+| `count_if(arr, pred)` | — | returns `(matched, total)` |
+| `clamp(value, lower, upper)` | `_.clamp` | swapped bounds are normalised |
+| `sum(arr)` | `_.sum` | empty array sums to 0 |
 | `omit(obj, keys)` | `_.omit` | returns a new `Map`, input untouched |
 | `pick(obj, keys)` | `_.pick` | missing keys are ignored |
+| `pluck(rows, key)` | `_.map(rows, key)` | rows missing the key are skipped |
 | `truncate(s, length, omission="…")` | `_.truncate` | length counts Unicode scalar values; result never exceeds `length`, even when the marker itself is clipped |
 | `capitalize(s)` | `_.capitalize` | first char upper, rest lower |
 | `escape_html(s)` | `_.escape` | escapes `& < > " '` |
@@ -60,9 +66,9 @@ if d.debounce_should_fire(now_ms) {
 ## Development
 
 ```sh
-moon test        # run the test suite (src/lib_test.mbt)
+moon test        # run the test suite (src/*_test.mbt)
 moon build       # type-check / build all targets in moon.mod.json
-moon fmt         # format (CI runs this)
+moon fmt         # format (CI runs moon fmt --check)
 ```
 
 ## License
@@ -72,8 +78,11 @@ MIT. See [LICENSE](LICENSE).
 ## Hackathon notes
 
 - Tracks: open-source library / developer tools, porting ecosystem utilities.
-- Everything is implemented in MoonBit (`src/lib.mbt`); tests live in
-  `src/lib_test.mbt`.
+- Source layout: `src/array_utils.mbt`, `src/object_utils.mbt`,
+  `src/string_utils.mbt`, `src/time_utils.mbt` (tests mirror the layout
+  as `*_test.mbt`).
 - The `debounce`/`throttle` state-machine design is deliberate: it keeps
   the library platform-neutral across wasm/js/native so the same package
   works in browsers, Node, workers and CLI tools.
+- CI (`.github/workflows/ci.yml`) runs `moon fmt --check`, `moon build`
+  and `moon test` on every push.

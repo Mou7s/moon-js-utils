@@ -1,26 +1,26 @@
 ///|
 test "debouncer fires only after the quiet window" {
-  let d = debounce_new(100)
-  assert_false(d.debounce_should_fire(1000))
-  d.debounce_call(1000)
-  assert_false(d.debounce_should_fire(1050))
-  assert_false(d.debounce_should_fire(1099))
-  assert_true(d.debounce_should_fire(1100))
+  let d = @moon-js-utils.debounce_new(100)
+  assert_false(@moon-js-utils.debounce_should_fire(d, 1000))
+  @moon-js-utils.debounce_call(d, 1000)
+  assert_false(@moon-js-utils.debounce_should_fire(d, 1050))
+  assert_false(@moon-js-utils.debounce_should_fire(d, 1099))
+  assert_true(@moon-js-utils.debounce_should_fire(d, 1100))
   // A later call restarts the window.
-  d.debounce_call(1200)
-  assert_false(d.debounce_should_fire(1299))
-  assert_true(d.debounce_should_fire(1300))
-  d.debounce_reset()
-  assert_false(d.debounce_should_fire(9999))
+  @moon-js-utils.debounce_call(d, 1200)
+  assert_false(@moon-js-utils.debounce_should_fire(d, 1299))
+  assert_true(@moon-js-utils.debounce_should_fire(d, 1300))
+  @moon-js-utils.debounce_reset(d)
+  assert_false(@moon-js-utils.debounce_should_fire(d, 9999))
 }
 
 ///|
 test "throttler allows at most one fire per window" {
-  let t = throttle_new(100)
-  assert_true(t.throttle_try_fire(0))
-  assert_false(t.throttle_try_fire(50))
-  assert_false(t.throttle_try_fire(99))
-  assert_true(t.throttle_try_fire(100))
-  assert_false(t.throttle_try_fire(150))
-  assert_true(t.throttle_try_fire(250))
+  let t = @moon-js-utils.throttle_new(100)
+  assert_true(@moon-js-utils.throttle_try_fire(t, 0))
+  assert_false(@moon-js-utils.throttle_try_fire(t, 50))
+  assert_false(@moon-js-utils.throttle_try_fire(t, 99))
+  assert_true(@moon-js-utils.throttle_try_fire(t, 100))
+  assert_false(@moon-js-utils.throttle_try_fire(t, 150))
+  assert_true(@moon-js-utils.throttle_try_fire(t, 250))
 }

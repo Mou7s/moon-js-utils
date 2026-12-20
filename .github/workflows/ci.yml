@@ -14,6 +14,14 @@ jobs:
       - name: Setup MoonBit
         uses: hustcer/setup-moonbit@v1
 
+      - name: Cache Mooncakes dependencies
+        uses: actions/cache@v4
+        with:
+          path: .mooncakes
+          key: ${{ runner.os }}-mooncakes-${{ hashFiles('moon.mod.json', 'src/moon.pkg.json') }}
+          restore-keys: |
+            ${{ runner.os }}-mooncakes-
+
       - name: Check versions
         run: moon version --all
 

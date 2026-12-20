@@ -56,16 +56,28 @@ pub fn truncate(
 ///|
 /// Capitalize the first character of `s` and lowercase the rest
 /// (lodash `_.capitalize`). The empty string stays empty.
+///
+/// `Char` has no case-conversion method in core, so this lowercases the
+/// whole string with `String::to_lower` first, then uppercases the first
+/// character when it is an ASCII lowercase letter.
 pub fn capitalize(s : String) -> String {
-  let chars = s.to_array()
+  let lowered = s.to_lower()
+  let chars = lowered.to_array()
   if chars.length() == 0 {
     return ""
   }
-  let out : Array[Char] = []
-  out.push(chars[0].to_upper())
+  let first = chars[0]
+  let first_upper : Char = if first.is_ascii() && first.is_ascii_lowercase() {
+    // ASCII uppercase = lowercase - 32. Codes are exact for a-z/A-Z.
+    let code : Int32 = first.to_int()
+    (code - 32).unsafe_to_char()
+  } else {
+    first
+  }
+  let out : Array[Char] = [first_upper]
   let mut i = 1
   while i < chars.length() {
-    out.push(chars[i].to_lower())
+    out.push(chars[i])
     i = i + 1
   }
   String::from_array(out)

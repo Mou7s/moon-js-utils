@@ -11,7 +11,7 @@
 /// Return a new map containing every entry of `obj` except the keys listed
 /// in `omit_keys` (lodash `_.omit` for the common string-key case).
 /// The original map is never mutated.
-pub fn omit[K : Hash + Eq, V](obj : Map[K, V], omit_keys : Array[K]) -> Map[K, V] {
+pub fn[K : Hash + Eq, V] omit(obj : Map[K, V], omit_keys : Array[K]) -> Map[K, V] {
   let out : Map[K, V] = Map::from_array([])
   for k, v in obj {
     let mut skip = false
@@ -31,7 +31,7 @@ pub fn omit[K : Hash + Eq, V](obj : Map[K, V], omit_keys : Array[K]) -> Map[K, V
 /// Return a new map containing only the entries of `obj` whose keys appear
 /// in `keep_keys` (lodash `_.pick` for the common string-key case).
 /// Keys that do not exist in `obj` are simply ignored.
-pub fn pick[K : Hash + Eq, V](obj : Map[K, V], keep_keys : Array[K]) -> Map[K, V] {
+pub fn[K : Hash + Eq, V] pick(obj : Map[K, V], keep_keys : Array[K]) -> Map[K, V] {
   let out : Map[K, V] = Map::from_array([])
   for kk in keep_keys {
     match obj.get(kk) {

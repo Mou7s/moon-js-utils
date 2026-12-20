@@ -12,7 +12,7 @@
 /// Split `arr` into chunks of at most `size` elements (lodash `_.chunk`).
 /// Returns an empty array for an empty input. A non-positive `size` is
 /// treated as 1 so the function never loops forever.
-pub fn chunk[A](arr : Array[A], size : Int32) -> Array[Array[A]] {
+pub fn[A] chunk(arr : Array[A], size : Int32) -> Array[Array[A]] {
   let n = if size < 1 { 1 } else { size }
   let out : Array[Array[A]] = []
   let len = arr.length()
@@ -68,7 +68,7 @@ pub fn range_from(start : Int32, end : Int32) -> Array[Int32] {
 /// Remove duplicate values, keeping the first occurrence of each
 /// (lodash `_.uniq`). Comparison uses the `Eq` trait, so this works for
 /// any element type with structural equality.
-pub fn uniq[A : Eq](arr : Array[A]) -> Array[A] {
+pub fn[A : Eq] uniq(arr : Array[A]) -> Array[A] {
   let out : Array[A] = []
   for x in arr {
     let mut seen = false
@@ -87,7 +87,7 @@ pub fn uniq[A : Eq](arr : Array[A]) -> Array[A] {
 ///|
 /// Flatten one level of nesting (lodash `_.flatten`):
 /// `[[1, 2], [3]]` => `[1, 2, 3]`.
-pub fn flatten[A](arr : Array[Array[A]]) -> Array[A] {
+pub fn[A] flatten(arr : Array[Array[A]]) -> Array[A] {
   let out : Array[A] = []
   for inner in arr {
     for x in inner {
@@ -101,7 +101,7 @@ pub fn flatten[A](arr : Array[Array[A]]) -> Array[A] {
 /// Count how many elements satisfy `pred` — returns both the matching
 /// count and the total length as `(matched, total)` so callers can
 /// compute ratios without re-walking the array.
-pub fn count_if[A](arr : Array[A], pred : (A) -> Bool) -> (Int32, Int32) {
+pub fn[A] count_if(arr : Array[A], pred : (A) -> Bool) -> (Int32, Int32) {
   let mut matched = 0
   for x in arr {
     if pred(x) {

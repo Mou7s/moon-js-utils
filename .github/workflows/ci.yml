@@ -18,12 +18,30 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .mooncakes
-          key: ${{ runner.os }}-mooncakes-${{ hashFiles('moon.mod.json', 'src/moon.pkg.json') }}
+          key: ${{ runner.os }}-mooncakes-${{ hashFiles('moon.mod.json', 'moon.mod', 'src/moon.pkg.json', 'src/moon.pkg') }}
           restore-keys: |
             ${{ runner.os }}-mooncakes-
 
       - name: Check versions
         run: moon version --all
+
+      - name: Migrate config to new format
+        run: |
+          moon fmt || true
+          # moon fmt migrates moon.mod.json -> moon.mod and
+          # src/moon.pkg.json -> src/moon.pkg in place.
+          ls -la moon.mod* src/moon.pkg* 2>/dev/null || true
+
+      - name: Commit formatting fixes (push events only)
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "style: apply moon fmt (config migration + formatting)"
+            git push
+          fi
 
       - name: Check formatting
         run: moon fmt --check

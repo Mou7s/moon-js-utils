@@ -23,7 +23,7 @@ pub struct Debouncer {
 ///|
 /// Create a debouncer with the given wait window in milliseconds.
 pub fn debounce_new(wait_ms : Int32) -> Debouncer {
-  { wait_ms, last_call_at: 0, pending: false }
+  { wait_ms, last_call_at: 0, pending: false, }
 }
 
 ///|
@@ -41,7 +41,7 @@ pub fn debounce_call(self : Debouncer, now_ms : Int32) -> Unit {
 /// there is a pending call. Pure check — it does not clear the state;
 /// call `debounce_reset` after firing if you want one-shot semantics.
 pub fn debounce_should_fire(self : Debouncer, now_ms : Int32) -> Bool {
-  self.pending && (now_ms - self.last_call_at >= self.wait_ms)
+  self.pending && now_ms - self.last_call_at >= self.wait_ms
 }
 
 ///|
@@ -66,7 +66,7 @@ pub struct Throttler {
 ///|
 /// Create a throttler with the given window in milliseconds.
 pub fn throttle_new(wait_ms : Int32) -> Throttler {
-  { wait_ms, last_fired_at: 0, has_fired: false }
+  { wait_ms, last_fired_at: 0, has_fired: false, }
 }
 
 ///|

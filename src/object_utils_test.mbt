@@ -6,7 +6,10 @@ test "omit drops the listed keys without mutating the input" {
   // Input untouched.
   assert_eq(obj, { "a": 1, "b": 2, "c": 3 })
   assert_eq(omit(obj, []), obj)
-  assert_eq(omit(obj, ["a", "b", "c"]), (Map::from_array([]) : Map[String, Int32]))
+  assert_eq(
+    omit(obj, ["a", "b", "c"]),
+    (Map::from_array([]) : Map[String, Int32]),
+  )
 }
 
 ///|

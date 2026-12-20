@@ -15,7 +15,11 @@
 /// If `length` is shorter than the omission marker itself, the marker is
 /// simply clipped to `length` characters so the result never exceeds the
 /// requested length. A negative `length` behaves like 0.
-pub fn truncate(s : String, length : Int32, omission~ : String = "…") -> String {
+pub fn truncate(
+  s : String,
+  length : Int32,
+  omission~ : String = "…",
+) -> String {
   if length <= 0 {
     return ""
   }
@@ -80,31 +84,26 @@ pub fn escape_html(s : String) -> String {
   let out : Array[Char] = []
   for c in chars {
     match c {
-      '&' => {
+      '&' =>
         for ec in "&amp;".to_array() {
           out.push(ec)
         }
-      }
-      '<' => {
+      '<' =>
         for ec in "&lt;".to_array() {
           out.push(ec)
         }
-      }
-      '>' => {
+      '>' =>
         for ec in "&gt;".to_array() {
           out.push(ec)
         }
-      }
-      '"' => {
+      '"' =>
         for ec in "&quot;".to_array() {
           out.push(ec)
         }
-      }
-      '\'' => {
+      '\'' =>
         for ec in "&#39;".to_array() {
           out.push(ec)
         }
-      }
       _ => out.push(c)
     }
   }

@@ -3,6 +3,4 @@ import {
   "Mou7s/moon-js-utils",
 }
 
-options(
-  pkgtype(kind: "executable"),
-)
+pkgtype(kind: "executable")

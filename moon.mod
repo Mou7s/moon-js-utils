@@ -2,7 +2,7 @@ name = "moon-js-utils"
 
 version = "0.1.0"
 
-license = "MIT"
+license = "LicenseRef-MITNC-1.0"
 
 keywords = [
   "utils",

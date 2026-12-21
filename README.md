@@ -45,31 +45,66 @@ that gap with pure, well-tested functions.
 | `debounce_new(wait_ms)` / `debounce_call(d, now)` / `debounce_should_fire(d, now)` / `debounce_reset(d)` | `_.debounce` (state machine) | caller supplies timestamps |
 | `throttle_new(wait_ms)` / `throttle_try_fire(t, now)` | `_.throttle` (state machine) | first call always fires |
 
+## Quick start
+
+```sh
+# install the MoonBit toolchain (macOS Apple Silicon: run the command
+# from https://www.moonbitlang.com/download/ in a new terminal)
+moon test        # unit + integration tests (19 cases)
+moon run src/demo
+```
+
+Expected demo output:
+
+```text
+pages per 10 items: 3
+payload after omit: 2 keys
+display title: MoonBit 黑客松：把 JS …
+comment html: &lt;b&gt;hello&lt;/b&gt; &amp; welcome
+still waiting (expected)
+order total: 200
+```
+
 ## Usage
 
-```moonbit
-import "yourname/moon-js-utils" as utils
+Import the sibling package as `@lib` (see `src/demo/moon.pkg`):
 
-let chunks = utils::chunk([1, 2, 3, 4, 5], 2)      // [[1, 2], [3, 4], [5]]
-let short  = utils::truncate("hello world", 8)       // "hello w…"
-let safe   = utils::escape_html("<script>")          // "&lt;script&gt;"
+```moonbit
+let chunks = @lib.chunk([1, 2, 3, 4, 5], 2)      // [[1, 2], [3, 4], [5]]
+let short  = @lib.truncate("hello world", 8)       // "hello w…"
+let safe   = @lib.escape_html("<script>")          // "&lt;script&gt;"
 
 // Debounce a search handler without any timer dependency:
-let d = utils::debounce_new(300)
-d.debounce_call(now_ms)                              // on each keystroke
-if d.debounce_should_fire(now_ms) {
+let d = @lib.debounce_new(300)
+@lib.debounce_call(d, now_ms)                      // on each keystroke
+if @lib.debounce_should_fire(d, now_ms) {
   run_search()
-  d.debounce_reset()
+  @lib.debounce_reset(d)
 }
 ```
 
 ## Development
 
 ```sh
-moon test        # run the test suite (src/*_test.mbt)
-moon build       # type-check / build all targets in moon.mod.json
+moon test        # unit tests (src/*_test.mbt) + integration tests
+moon run src/demo
+moon build       # type-check / build
 moon fmt         # format (CI runs moon fmt --check)
 ```
+
+Tests: 19 cases total — 15 unit tests across the four modules plus 4
+end-to-end scenarios in `src/integration_test.mbt` that mirror the demo.
+
+## Acceptance notes (hackathon review)
+
+- Entry points: `src/array_utils.mbt`, `src/object_utils.mbt`,
+  `src/string_utils.mbt`, `src/time_utils.mbt`.
+- Reproducible demo: `moon run src/demo` (see Quick start for the
+  expected output above).
+- CI: `.github/workflows/ci.yml` runs `moon fmt --check`,
+  `moon build` and `moon test` on every push; latest run is green.
+- Reference: lodash semantics (MIT, https://github.com/lodash/lodash);
+  all MoonBit implementations in this repo are original code.
 
 ## License
 
@@ -79,8 +114,9 @@ MIT. See [LICENSE](LICENSE).
 
 - Tracks: open-source library / developer tools, porting ecosystem utilities.
 - Source layout: `src/array_utils.mbt`, `src/object_utils.mbt`,
-  `src/string_utils.mbt`, `src/time_utils.mbt` (tests mirror the layout
-  as `*_test.mbt`).
+  `src/string_utils.mbt`, `src/time_utils.mbt`; tests mirror the layout
+  as `*_test.mbt`, plus `src/integration_test.mbt` and the runnable
+  demo in `src/demo/`.
 - The `debounce`/`throttle` state-machine design is deliberate: it keeps
   the library platform-neutral across wasm/js/native so the same package
   works in browsers, Node, workers and CLI tools.

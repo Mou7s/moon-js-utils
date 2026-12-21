@@ -105,12 +105,10 @@ end-to-end scenarios in `src/integration_test.mbt` that mirror the demo.
   `moon build` and `moon test` on every push; latest run is green.
 - Reference: lodash semantics (MIT, https://github.com/lodash/lodash);
   all MoonBit implementations in this repo are original code.
-- This repo is licensed under MITNC-1.0 (see [LICENSE](LICENSE)).
 
 ## License
 
-MIT + NO CLAUDE License (MITNC-1.0) — MIT-style terms for everyone
-except Anthropic, PBC and its affiliates. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
 
 ## Hackathon notes
 

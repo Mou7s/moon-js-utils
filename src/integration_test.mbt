@@ -1,7 +1,7 @@
 ///|
 /// End-to-end scenarios that combine several helpers the way real code
 /// would. Each test mirrors one of the demo scenarios in
-/// `examples/demo/main.mbt`, so the demo output is covered by assertions.
+/// `src/demo/main.mbt`, so the demo output is covered by assertions.
 ///
 test "end-to-end: paginate short titles for display" {
   // 25 items, 10 per page -> 3 pages, last page has 5.

@@ -1,7 +1,7 @@
 ///|
 /// Runnable demo for moon-js-utils.
 ///
-/// Run with: moon run examples/demo
+/// Run with: moon run src/demo
 ///
 /// Walks through four everyday scenarios, one per module, printing the
 /// result of each so you can verify the library end-to-end without

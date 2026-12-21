@@ -30,9 +30,7 @@ test "end-to-end: build a clean save payload from row data" {
 ///|
 test "end-to-end: sanitize and aggregate user comments" {
   let comments = ["<b>hi</b>", "a & b", "plain"]
-  let safe : Array[String] = [
-    for c in comments => escape_html(c)
-  ]
+  let safe : Array[String] = [ for c in comments => escape_html(c) ]
   assert_eq(safe[0], "&lt;b&gt;hi&lt;/b&gt;")
   assert_eq(safe[1], "a &amp; b")
   // Round-trip restores the originals.

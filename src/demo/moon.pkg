@@ -1,6 +1,6 @@
 import {
   "moonbitlang/core/builtin",
-  "Mou7s/moon-js-utils",
+  "moon-js-utils" @lib,
 }
 
 pkgtype(kind: "executable")

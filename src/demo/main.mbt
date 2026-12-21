@@ -10,8 +10,8 @@
 ///|
 fn main {
   // -- Array + numeric: paginate a product list -----------------------------
-  let products = @moon-js-utils.range_from(1, 26)  // ids 1..25
-  let pages = @moon-js-utils.chunk(products, 10)
+  let products = @lib.range_from(1, 26)  // ids 1..25
+  let pages = @lib.chunk(products, 10)
   println("pages per 10 items: \{pages.length()}")
 
   // -- Object: build a save payload ------------------------------------------
@@ -20,27 +20,27 @@ fn main {
     "draft_token": "tmp-123",
     "locale": "zh-CN",
   }
-  let payload = @moon-js-utils.omit(settings, ["draft_token"])
-  let kept = @moon-js-utils.pick(payload, ["theme", "locale"])
+  let payload = @lib.omit(settings, ["draft_token"])
+  let kept = @lib.pick(payload, ["theme", "locale"])
   println("payload after omit: \{kept.length()} keys")
 
   // -- String: display a long title safely ------------------------------------
   let title = "MoonBit 黑客松：把 JS 工具库移植到 MoonBit 生态"
-  println("display title: \{@moon-js-utils.truncate(title, 18)}")
+  println("display title: \{@lib.truncate(title, 18)}")
   println(
-    "comment html: \{@moon-js-utils.escape_html("<b>hello</b> & welcome")}",
+    "comment html: \{@lib.escape_html("<b>hello</b> & welcome")}",
   )
 
   // -- Time: debounce a search box --------------------------------------------
-  let debouncer = @moon-js-utils.debounce_new(300)
-  @moon-js-utils.debounce_call(debouncer, 1000)
-  @moon-js-utils.debounce_call(debouncer, 1100)
-  if @moon-js-utils.debounce_should_fire(debouncer, 1350) {
+  let debouncer = @lib.debounce_new(300)
+  @lib.debounce_call(debouncer, 1000)
+  @lib.debounce_call(debouncer, 1100)
+  if @lib.debounce_should_fire(debouncer, 1350) {
     println("search fired after quiet window")
   } else {
     println("still waiting (expected)")
   }
-  @moon-js-utils.debounce_reset(debouncer)
+  @lib.debounce_reset(debouncer)
 
   // -- Row extraction: summarize order totals ----------------------------------
   let orders : Array[Map[String, Int32]] = [
@@ -48,6 +48,6 @@ fn main {
     { "id": 2, "amount": 80 },
     { "id": 3 },
   ]
-  let amounts = @moon-js-utils.pluck(orders, "amount")
-  println("order total: \{@moon-js-utils.sum(amounts)}")
+  let amounts = @lib.pluck(orders, "amount")
+  println("order total: \{@lib.sum(amounts)}")
 }

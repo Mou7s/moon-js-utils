@@ -27,9 +27,7 @@ fn main {
   // -- String: display a long title safely ------------------------------------
   let title = "MoonBit 黑客松：把 JS 工具库移植到 MoonBit 生态"
   println("display title: \{@lib.truncate(title, 18)}")
-  println(
-    "comment html: \{@lib.escape_html("<b>hello</b> & welcome")}",
-  )
+  println("comment html: \{@lib.escape_html("<b>hello</b> & welcome")}")
 
   // -- Time: debounce a search box --------------------------------------------
   let debouncer = @lib.debounce_new(300)

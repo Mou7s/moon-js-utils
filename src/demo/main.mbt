@@ -10,7 +10,7 @@
 ///|
 fn main {
   // -- Array + numeric: paginate a product list -----------------------------
-  let products = @lib.range_from(1, 26)  // ids 1..25
+  let products = @lib.range_from(1, 26) // ids 1..25
   let pages = @lib.chunk(products, 10)
   println("pages per 10 items: \{pages.length()}")
 
